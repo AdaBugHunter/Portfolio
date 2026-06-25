@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Areeba portfolio</title>
+    <style>
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: black;
+            color: white;
+        }
+
+        /* Hide menu links on mobile */
+        .nav-links {
+            display: none;
+            list-style: none;
+            gap: 20px;
+        }
+
+        /* Desktop view */
+        @media (min-width: 768px) {
+        .menu-icon {
+            display: none;
+        }
+
+        .nav-links {
+            display: flex;
+        }
+    }
+    :root {
+    --yellow: #F5A623;
+    --dark:   #2C2C2C;
+    --gray:   #F0F0F0;
+    --mid:    #555;
+    --white:  #FFFFFF;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Open Sans', sans-serif; color: var(--dark); background: var(--white); }
+
+  /* ─── TYPOGRAPHY ─── */
+  h1,h2,h3,h4 { font-family: 'Montserrat', sans-serif; }
+
+  /* ─── SIDEBAR NAV (fixed) ─── */
+  .side-nav {
+    position: fixed; left: 0; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 14px;
+    padding: 16px 10px; z-index: 100;
+    writing-mode: vertical-rl;
+  }
+  .side-nav a {
+    text-decoration: none; font-family: 'Montserrat', sans-serif;
+    font-size: 10px; font-weight: 700; letter-spacing: 2px;
+    color: var(--mid); text-transform: uppercase; transition: color .2s;
+    writing-mode: vertical-lr; transform: rotate(180deg);
+  }
+  .side-nav a:hover, .side-nav a.active { color: var(--yellow); }
+
+  /* ─── DOTS (decorative right) ─── */
+  .dots-right {
+    position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--yellow); opacity: .3;
+  }
+  .dot.active { opacity: 1; }
+
+  /* ─── SECTIONS ─── */
+  section { position: relative; overflow: hidden; }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh; background: var(--white);
+    display: flex; align-items: center;
+    padding: 60px 100px 60px 140px;
+    border-bottom: 3px solid var(--gray);
+  }
+  .hero-content { flex: 1; }
+  .hero-content .hi {
+    font-family: 'Montserrat', sans-serif; font-size: 13px;
+    font-weight: 700; letter-spacing: 4px; color: var(--yellow);
+    text-transform: uppercase;
+  }
+  .hero-content h1 {
+    font-size: clamp(42px, 6vw, 80px); font-weight: 900;
+    line-height: 1.05; margin: 8px 0 4px;
+    text-transform: uppercase;
+  }
+  .hero-content h1 span { color: var(--yellow); }
+  .hero-subtitle {
+    font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--mid); margin-bottom: 20px;
+  }
+  .hero-desc { font-size: 13px; color: var(--mid); line-height: 1.8; max-width: 380px; margin-bottom: 32px; }
+  .btn {
+    display: inline-block; padding: 12px 28px;
+    background: var(--yellow); color: var(--white);
+    font-family: 'Montserrat', sans-serif; font-size: 11px;
+    font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none; border: none; cursor: pointer; transition: background .2s;
+  }
+  .btn:hover { background: var(--dark); }
+
+  .hero-image {
+    width: 260px; height: 260px; border-radius: 50%;
+    overflow: hidden; border: 6px solid var(--yellow);
+    flex-shrink: 0; margin-left: 60px; position: relative;
+  }
+
+  .hero-image img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* decorative circle */
+  .hero-ring {
+    position: absolute; right: 220px; top: 50%; transform: translateY(-50%);
+    width: 290px; height: 290px; border-radius: 50%;
+    border: 1px dashed var(--yellow); pointer-events: none;
+    opacity: .4;
+  }
+
+  /* ===== ABOUT ===== */
+  #about {
+
+    min-height: 100vh; background: var(--gray);
+    display: flex; align-items: center;
+    padding: 80px 100px 80px 140px; gap: 60px;
+
+  }
+
+  .about-photo {
+
+    width: 200px; height: 200px; border-radius: 50%;
+
+    overflow: hidden; flex-shrink: 0; border: 5px solid var(--yellow);
+
+  }
+  .about-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .about-content { flex: 1; }
+  .section-title {
+    font-size: clamp(32px, 4vw, 54px); font-weight: 900;
+    text-transform: uppercase; letter-spacing: 2px;
+    border-left: 6px solid var(--yellow); padding-left: 16px;
+    line-height: 1.1; margin-bottom: 20px;
+  }
+  .about-desc { font-size: 13px; color: var(--mid); line-height: 1.8; max-width: 480px; margin-bottom: 28px; }
+
+  .about-cols { display: flex; gap: 40px; }
+  .about-col h4 {
+    font-size: 10px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--yellow); margin-bottom: 10px;
+  }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+  .stat-box {
+
+    background: var(--white); padding: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .stat-box .num {
+    font-family: 'Montserrat', sans-serif; font-size: 26px; font-weight: 900; color: var(--yellow);
+  }
+  .stat-box .label { font-size: 10px; color: var(--mid); line-height: 1.4; }
+  .stat-box .icon { font-size: 22px; }
+
+  /* ===== RESUME ===== */
+  #resume {
+    min-height: 100vh; background: var(--white);
+    display: flex; align-items: center;
+    padding: 80px 100px 80px 140px; gap: 60px;
+  }
+  .resume-side {
+    width: 220px; flex-shrink: 0;
+  }
+  .resume-photo {
+    width: 150px; height: 150px; border-radius: 50%;
+    overflow: hidden; border: 4px solid var(--yellow); margin-bottom: 20px;
+  }
+  .resume-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+  .resume-content { flex: 1; }
+  .resume-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .resume-col h4 {
+    font-size: 10px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--yellow); margin-bottom: 16px;
+    border-bottom: 2px solid var(--yellow); padding-bottom: 6px;
+  }
+  .resume-item { margin-bottom: 18px; }
+  .resume-item .year { font-size: 10px; color: var(--yellow); font-weight: 700; margin-bottom: 2px; }
+  .resume-item .role { font-size: 13px; font-weight: 700; font-family: 'Montserrat', sans-serif; }
+  .resume-item .place { font-size: 11px; color: var(--mid); margin-bottom: 4px; }
+  .resume-item p { font-size: 11px; color: var(--mid); line-height: 1.6; }
+
+  .skill-bar { margin-bottom: 12px; }
+  .skill-bar .skill-name { font-size: 11px; font-weight: 600; margin-bottom: 4px; display: flex; justify-content: space-between; }
+  .bar-track { background: var(--gray); height: 5px; border-radius: 3px; }
+  .bar-fill { height: 5px; background: var(--yellow); border-radius: 3px; }
+ 
+  /* ===== CONTACT ===== */
+
+  #contact {
+
+    min-height: 60vh; background: var(--white);
+
+    padding: 80px 100px 80px 140px;
+
+    display: flex; gap: 60px; align-items: flex-start;
+
+  }
+
+  .contact-info { flex: 1; }
+
+  .contact-info .section-title { margin-bottom: 24px; }
+
+  .contact-detail { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
+
+  .contact-icon {
+    width: 40px; height: 40px; background: var(--yellow);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 18px; color: var(--white);
+  }
+
+  .contact-detail .info-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--yellow); margin-bottom: 2px; }
+  .contact-detail .info-val { font-size: 13px; color: var(--mid); }
+  .contact-form { flex: 1; }
+  .contact-form h3 {
+   font-size: 16px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 2px; margin-bottom: 20px; color: var(--dark);
+  }
+  .form-group { margin-bottom: 14px; }
+  .form-group input, .form-group textarea {
+    width: 100%; padding: 12px 14px;
+    border: 1px solid #ddd; font-size: 12px; font-family: 'Open Sans', sans-serif;
+    color: var(--dark); background: var(--gray); outline: none;
+    transition: border-color .2s;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--yellow); }
+  .form-group textarea { height: 100px; resize: vertical; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--dark); color: #888;
+    text-align: center; padding: 20px;
+    font-size: 11px; letter-spacing: 1px;
+  }
+
+  footer span { color: var(--yellow); }
+  /* ─── PLACEHOLDER images (CSS gradients as stand-ins) ─── */
+  .img-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #999; }
+  .hero-image .img-placeholder { background: linear-gradient(135deg,#f5c06a,#e8882a); color: #fff; font-size: 14px; font-weight: 700; }
+  .about-photo .img-placeholder { background: linear-gradient(135deg,#2C2C2C,#555); color: #fff; }
+  .resume-photo .img-placeholder { background: linear-gradient(135deg,#f5c06a,#e8882a); color: #fff; }
+  .author-avatar .img-placeholder { background: var(--gray); font-size: 9px; }
+  .portfolio-item .img-placeholder { background: linear-gradient(135deg,#333,#555); color: #666; font-size: 10px; }
+
+  /* ─── RESPONSIVE ─── */
+
+  @media (max-width: 900px) {
+    .side-nav { display: none; }
+    #hero, #about, #resume, #portfolio, #testimonials, #contact {
+      padding: 60px 24px; flex-direction: column;
+    }
+    .hero-image { margin-left: 0; margin-top: 30px; }
+    .portfolio-grid { grid-template-columns: 1fr 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .contact-form { margin-top: 30px; }
+    .resume-cols { grid-template-columns: 1fr; }
+    .hero-ring { display: none; }
+  }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <img src="" alt="">
+        <div class="menu-icon">☰</div>              
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#resume">Resume</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    <!--HERO-->
+    <section id="hero">
+        <div class="hero-content">
+            <p class="hi">Hi there</p>
+            <h1 class="name">I'm Areeba</h1>
+            <p class="hero-subtitle">Junior Frontend Developer</p>
+            <p class="hero-desc">
+                I'm a passionate and dedicated junior frontend developer with a strong foundation in HTML, CSS, and JavaScript. I enjoy creating responsive and user-friendly web applications that provide seamless experiences for users. My goal is to continuously learn and grow as a developer while contributing to innovative projects.
+            </p>
+            <a href="#about" class="btn">More About Me</a>
+        </div>
+        <div class="hero-ring">
+            <div class="hero-img">
+                <div class="img-placeholer">AREEBA</div>
+            </div>
+        </div>
+        <div class="dots-right">
+            <div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+    </section>
+    <!--ABOUT-->
+    <section id="about">
+        <div class="about-photo">
+            <div class="img-placeholer"></div>
+        </div>
+
+        <div class="about-content">
+            <h2 class="about-title">About Me</h2>
+            <p class="about-desc">
+                I'm a passionate and dedicated junior frontend developer with a strong foundation in HTML, CSS, and JavaScript. I enjoy creating responsive and user-friendly web applications that provide seamless experiences for users. My goal is to continuously learn and grow as a developer while contributing to innovative projects.I'm a baker too and I love to bake cakes and cookies in my free time. I also enjoy reading books and exploring new technologies in the field of web development.
+            </p>
+        </div>
+
+        <div class="about-cols">
+            <div class="about-col">
+                <h4>What I Do</h4>
+                <div class="start-grid">
+                    <div class="start-box"><span class="start-icon">💻</span> Web Developer</div>
+                    <div class="start-box"><span class="start-icon">👩‍🍳</span>Baking</div>
+                    <div class="start-box"><span class="start-icon">💼</span>Solving Problems</div>
+                    <div class="start-box"><span class="start-icon">🔬</span>Exploring Technologies</div>
+                </div>
+            </div>
+            <div class="about-col">
+                <h4>Skills</h4>
+                <div class="start-grid">
+                    <div class="start-box"><span class="start-icon">💻</span>Projects Done</div>
+                    <div class="start-box"><span class="start-icon">⏱️</span>Hours of Coding</div>
+                    <div class="start-box"><span class="start-icon">✅</span>Skills</div>
+                    <div class="start-box"><span class="start-icon">📈</span>Learning Progress</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dots-right">
+            <div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+    </section>
+
+    <section id="resume">
+        <div class="resume-side">
+            <div class="resume-photo"><div class="img-placeholder"></div></div>
+            <nav class="side-nav" style="position:static;transform:none;writing-mode:horizontal-tb;flex-direction:column;gap:8px;padding:0;">
+                 <a href="#hero" style="writing-mode:horizontal-tb;transform:none;font-size:11px;">Home</a>
+                 <a href="#about" style="writing-mode:horizontal-tb;transform:none;font-size:11px;">About Me</a>
+                 <a href="#resume" style="writing-mode:horizontal-tb;transform:none;font-size:11px;color:var(--yellow);">Resume</a>
+                 <a href="#contact" style="writing-mode:horizontal-tb;transform:none;font-size:11px;">Contact</a>
+            </nav>
+        </div>
+
+        <div class="resume-content">
+            <h2 class="section-title">Resume</h2>
+            <div class="resume-cols">
+                <div class="resume-item">
+                    <h4 style="font-size:10px;letter-spacing:3px;color:var(--yellow);margin-bottom:14px;text-transform:uppercase;border-bottom:2px solid var(--yellow);padding-bottom:6px;">
+                        Education
+                    </h4>
+                </div>
+                <div class="resume-item">
+                    <div class="year">2021-2025</div>
+                    <div class="role">BSIT</div>
+                    <div class="place">Graduate College Jhelum</div>
+                </div>
+
+                <div class="resume-item">
+                    <div class="year">2025</div>
+                    <div class="role">UX Design Certificate</div>
+                    <div class="place">Google / Coursera</div>
+                </div>
+
+                <div class="resume-item">
+                    <div class="year">2026</div>
+                    <div class="role">Gen AI Certificate</div>
+                    <div class="place">Google / Coursera</div>
+                </div>
+
+                 <h4 style="font-size:10px;letter-spacing:3px;color:var(--yellow);margin:20px 0 14px;text-transform:uppercase;border-bottom:2px solid var(--yellow);padding-bottom:6px;">Skills</h4>
+                    <div class="skill-bar"><div class="skill-name"><span>HTML, CSS, JavaScript</span><span>85%</span></div><div class="bar-track"><div class="bar-fill" style="width:85%"></div></div></div>
+                    <div class="skill-bar"><div class="skill-name"><span> Responsive Design, Flexbox, Grid </span><span>80%</span></div><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div></div>
+                    <div class="skill-bar"><div class="skill-name"><span>React (Basic)</span><span>50%</span></div><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div></div>
+                    <div class="skill-bar"><div class="skill-name"><span>VS Code</span><span>82%</span></div><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div></div>
+                </div>
+                <div>
+                <h4 style="font-size:10px;letter-spacing:3px;color:var(--yellow);margin-bottom:14px;text-transform:uppercase;border-bottom:2px solid var(--yellow);padding-bottom:6px;">
+                    Experience
+                </h4>
+                 <div class="resume-item">
+                 <div class="year">2026</div>
+                 <div class="role">Intern</div>
+                 <div class="place">Urtasker, Jhelum</div>
+                 <p>Learnt about E-Commerce like Amazon, Tiktok, eBay, Walmart, and Shopify.</p>
+                 </div>
+                <div class="resume-item">
+                <div class="year">2025</div>
+                  <div class="role">Social Media Manager </div>
+                  <div class="place">Lux Aparts, Jhelum</div>
+                <p>Handle social media accounts, did cold calling, hotel management</p>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dots-right">
+            <div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+    </section>
+    <!-- ===== CONTACT ===== -->
+        <section id="contact">
+        <div class="contact-info">
+            <h2 class="section-title">Contact</h2>
+            <p style="font-size:13px;color:var(--mid);line-height:1.8;margin-bottom:28px;max-width:340px;">
+            Have a project in mind? I'd love to hear about it. Let's create something amazing together.
+            </p>
+            <div class="contact-detail">
+            <div class="contact-icon">📍</div>
+            <div><div class="info-label">Location</div><div class="info-val">Jhelum, Punjab</div></div>
+            </div>
+            <div class="contact-detail">
+            <div class="contact-icon">✉️</div>
+            <div><div class="info-label">Email</div><div class="info-val">areeba.dev08@gmail.com</div></div>
+            </div>
+
+            <div class="contact-detail">
+            <div class="contact-icon">📞</div>
+            <div><div class="info-label">Phone</div><div class="info-val">+92 335 5552578 </div></div>
+            </div>
+        </div>
+
+        <div class="contact-form">
+            <h3>Send a Message</h3>
+            <div class="form-row">
+            <div class="form-group"><input type="text" placeholder="Your Name"/></div>
+            <div class="form-group"><input type="email" placeholder="Your Email"/></div>
+            </div>
+            <div class="form-group"><input type="text" placeholder="Subject"/></div>
+            <div class="form-group"><textarea placeholder="Your Message"></textarea></div>
+            <button class="btn" type="button">Send Message</button>
+        </div>
+
+        <div class="dots-right">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div><div class="dot active"></div>
+        </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+        © 2026 <span>Areeba</span> &nbsp;·&nbsp; Frontend developer
+        </footer>
+
+        <script>
+        // Active nav highlight on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.side-nav a');
+            window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(s => {
+                if (window.scrollY >= s.offsetTop - 200) current = s.id;
+                    });
+                navLinks.forEach(a => {
+                    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+                    });
+                });
+
+        
+        // Portfolio filter (visual only)
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+                    });
+                });
+            </script>
+</body>
+</html>
